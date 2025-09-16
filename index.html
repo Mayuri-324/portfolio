@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayuri Patil | Portfolio</title>
+  <style>
+    :root {
+      --primary-color: #4cc9f0;
+      --secondary-color: #4361ee;
+      --bg-dark: #0f172a;
+      --bg-light: #ffffff;
+      --text-dark: #f8fafc;
+      --text-light: #1e293b;
+      --card-bg-dark: #1e293b;
+      --card-bg-light: #f1f5f9;
+      --linkedin-color: #0077b5;
+      --github-color: #24292e;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .light-mode {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background-color: inherit;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h2 {
+      font-size: 1.5rem;
+    }
+
+    header span {
+      color: var(--primary-color);
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-btn {
+      background: rgb(247, 100, 124);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-left: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--secondary-color);
+    }
+
+    .theme-toggle {
+      background: var(--primary-color);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+      margin-left: 1rem;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      padding: 3rem 2rem;
+      text-align: left;
+      gap: 2rem;
+      width:100;
+
+      
+    }
+
+    .hero img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+
+  /* Glow Effect */
+  box-shadow: 0 0 20px rgba(76, 201, 240, 0.8), 
+              0 0 40px rgba(76, 201, 240, 0.6), 
+              0 0 60px rgba(76, 201, 240, 0.4);
+  animation: glowPulse 2s infinite alternate;
+}
+
+/* Animation for smooth glowing effect */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 15px rgba(76, 201, 240, 0.6),
+                0 0 30px rgba(76, 201, 240, 0.4),
+                0 0 45px rgba(76, 201, 240, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(76, 201, 240, 0.8),
+                0 0 50px rgba(76, 201, 240, 0.6),
+                0 0 70px rgba(76, 201, 240, 0.4);
+  }
+}
+
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero-text h3 {
+      font-size: 1.3rem;
+      color: var(--primary-color);
+    }
+
+    .hero-buttons {
+      margin-top: 1rem;
+    }
+
+    .btn {
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    .btn-linkedin {
+      background: var(--primary-color);
+    }
+
+    .btn-linkedin:hover {
+      background: #59adda;
+    }
+
+    .btn-github {
+      background: var(--primary-color);
+    }
+
+    .btn-github:hover {
+      background: #000000;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 4rem 0;
+      text-align: center;
+      width: 100%;  /* keeps content readable */
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .project-card {
+      background: var(--card-bg-dark);
+      color: var(--text-dark);
+      padding: 1.5rem;
+      margin: 1rem auto;
+      border-radius: 12px;
+      max-width: 500px;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .light-mode .project-card {
+      background: var(--card-bg-light);
+      color: var(--text-light);
+    }
+
+    .project-card:hover {
+      transform: scale(1.03);
+    }
+
+    .education-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.education-card {
+  background: var(--card-bg-dark);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.light-mode .education-card {
+  background: var(--card-bg-light);
+  color: var(--text-light);
+}
+
+.education-card:hover {
+  transform: scale(1.03);
+}
+
+
+    /* ---------- SKILLS ---------- */
+.skills-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.skill-box {
+  background: var(--card-bg-dark);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.light-mode .skill-box {
+  background: var(--card-bg-light);
+  color: var(--text-light);
+}
+
+.skill-box:hover {
+  transform: scale(1.03);
+}
+
+
+    /* ---------- CONTACT FORM ---------- */
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    input, textarea {
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--secondary-color);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- ---------- HEADER ---------- -->
+  <header>
+    <h2>Port<span>folio</span></h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="resume.pdf" download="Mayuri_Patil_Resume.pdf" class="nav-btn">Download CV</a>
+    </nav>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  </header>
+
+  <!-- ---------- HERO SECTION ---------- -->
+  <section class="hero" id="home">
+    <img src="Mayuri photo.png" alt="Mayuri Patil">
+    <div class="hero-text">
+      <h1>Hello, I'm <strong>Mayuri Patil</strong></h1>
+      <!--<h3>Aspiring Web Developer & AI/ML Enthusiast</h3> -->
+      <h3 id="typing-text"></h3>
+
+      <p>I am a BCA third-year student with knowledge of C, C++, Java, Python, and web development using HTML, CSS, and JavaScript. Currently, I am learning AI/ML and working on a research paper to enhance my technical expertise and problem-solving skills.</p>
+      <div class="hero-buttons">
+        <a href="https://www.linkedin.com/in/mayuri-patil-9b0228374" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
+        <a href="https://github.com/Mayuri-324" target="_blank" rel="noopener noreferrer" class="btn btn-github">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- ABOUT ---------- -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am Mayuri Nitin Patil, I am a passionate and motivated BCA third-year student with a strong foundation in programming languages including C, C++, Java, and Python. I have hands-on experience in web development using HTML, CSS, and JavaScript, and I am currently exploring the exciting field of Artificial Intelligence and Machine Learning.
+
+Alongside my academic journey, I am actively working on a research paper that deepens my understanding of emerging technologies and problem-solving skills. I am eager to apply my knowledge to real-world projects, continuously improve my skills, and contribute to innovative solutions.</p>
+  </section>
+
+  <!-- ---------- PROJECTS ---------- -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="project-card">
+      <h3>Medicine Donation & Request System</h3>
+      <p>A system for old-age homes to request and donate medicines using HTML, CSS, JavaScript (frontend) and Python (backend).</p>
+    </div>
+    <div class="project-card">
+      <h3>Food Website</h3>
+      <p>A responsive food ordering website with menu browsing and ordering features using HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="project-card">
+      <h3>Sanitation Watch</h3>
+      <p>A sanitation monitoring system using HTML, CSS, JavaScript (frontend) and Advanced Java (backend) for tracking and reporting issues efficiently.</p>
+    </div>
+  </section>
+
+  <!-- ---------- EDUCATION ---------- -->
+  <!-- ---------- EDUCATION ---------- -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="education-vertical">
+    <div class="education-card">
+      <h3>SSC (10th)</h3>
+      <p>Scored <strong>96.80%</strong></p>
+    </div>
+    <div class="education-card">
+      <h3>HSC (12th)</h3>
+      <p>Scored <strong>85.67%</strong></p>
+    </div>
+    <div class="education-card">
+      <h3>BCA (Bachelor of Computer Applications)</h3>
+      <p>Currently pursuing <strong>3rd Year</strong> with a <strong>CGPA of 9.75</strong> in 2nd Year.</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ---------- SKILLS ---------- -->
+  <!-- ---------- SKILLS ---------- -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-vertical">
+    <div class="skill-box">
+      <h3>Programming</h3>
+      <p>C, C++, Java, Python</p>
+    </div>
+    <div class="skill-box">
+      <h3>Web Development</h3>
+      <p>HTML, CSS, JavaScript</p>
+    </div>
+    <div class="skill-box">
+      <h3>Soft Skills</h3>
+      <p>Leadership, Teamwork, Adaptability</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ---------- CONTACT ---------- -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Mayuri Patil </p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+    }
+    
+  function toggleTheme() {
+    document.body.classList.toggle('light-mode');
+  }
+  // Typing animation effect
+  const text = "Aspiring Web Developer & AI/ML Enthusiast";
+  let i = 0;
+  function typeEffect() {
+    if (i < text.length) {
+      document.getElementById("typing-text").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeEffect, 80);
+    }
+  }
+  window.onload = typeEffect;
+
+  document.getElementById("downloadCV").addEventListener("click", function (e) {
+  e.preventDefault();
+
+  // Change this path if your PDF is inside a folder
+  fetch("resume.pdf")
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("File not found"); 
+      }
+      return response.blob();
+    })
+    .then(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mayuri_Patil_Resume.pdf"; // Force download
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    })
+    .catch(error => {
+      alert("Failed to download file. Please check file path!");
+      console.error(error);
+    });
+  });
+
+  </script>
+</body>
+</html>
